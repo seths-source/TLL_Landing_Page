@@ -10,22 +10,24 @@
 <script src="js/main.js" defer></script>
 </head>
 <body>
-<div style="background: #f8f8f7; color: #0f0e0d; font-family: 'Suisse Intl', system-ui, sans-serif; font-weight: 300">
+<div class="page">
 
-<header style="background: #0f0e0d; color: #f8f8f7; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 32px">
-  <div style="display: flex; align-items: center; gap: 14px"><img src="assets/img/withcoverage-logo.png" width="408" height="78" alt="WithCoverage" style="width: auto; height: 18px"></div>
-  <a href="#demo" style="color: #0f0e0d; background: #f8f8f7; text-decoration: none; font-weight: 500; font-size: 14px; padding: 13px 22px">Book my demo</a>
+<header class="site-header">
+  <div class="site-header-in">
+    <span class="lockup"><b>CAP</b> by WithCoverage</span>
+    <a href="#demo" class="btn btn-sm">Book my demo</a>
+  </div>
 </header>
 
-<section style="background: linear-gradient(#eeeeec, #dddbd6)">
-  <div class="wrap row" style="padding-top: 64px; padding-bottom: 72px; gap: 48px; align-items: flex-start">
-    <div class="col" style="flex-basis: 520px; display: flex; flex-direction: column; gap: 22px">
-      <div style="display: flex; flex-direction: column; gap: 8px">
-        <div style="font-family: 'Tobias', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1">CAP</div>
-        <div style="font-size: 13px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase">Tenant legal liability for property managers</div>
+<section class="hero">
+  <div class="wrap row hero-in">
+    <div class="col hero-copy">
+      <div>
+        <div class="lockup lockup-lg"><b>CAP</b> by WithCoverage</div>
+        <p class="eyebrow">Tenant legal liability for property managers</p>
       </div>
-      <h1 style="margin: 0; font-family: 'Tobias', Georgia, serif; font-weight: 400; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.06">Drive revenue, increase your protection and reduce your total cost&nbsp;of&nbsp;risk, <span style="display: table; background: #0f0e0d; color: #f8f8f7; border-radius: 12px; padding: 2px 18px 6px; margin-top: 8px; font-size: 1.2em; white-space: nowrap">for free.</span></h1>
-      <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #4a4541">Tenant legal liability is on by default. It connects to your property management system, and residents handle everything by text.</p>
+      <h1>Drive revenue, increase your protection and reduce your total cost&nbsp;of&nbsp;risk, <span class="mark">for free.</span></h1>
+      <p class="lead">Tenant legal liability is on by default. It connects to your property management system, and residents handle everything by text.</p>
       <div class="phone" style="max-width: 420px" role="img" aria-label="Sample iMessage: a resident is told they have been enrolled under their lease and how to opt out">
         <div class="bar"><svg class="nav back" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="av" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23V7l9-3v19M15 10l7 3v10M4 23h20M9 10h2M9 14h2M9 18h2M18 16h1M18 19h1"></path></svg></span><span class="name">Maple Court Leasing <span aria-hidden="true">›</span></span></div>
         <div class="msgs" data-cycle="20">
@@ -37,97 +39,97 @@
         <div class="input" aria-hidden="true"><span class="plus">+</span><span class="pill">iMessage</span></div>
       </div>
     </div>
-    <div id="demo" class="col" style="flex-basis: 360px; max-width: 480px; background: #0f0e0d; color: #f8f8f7; padding: 36px">
-      <h2 style="margin: 0 0 22px; font-family: 'Tobias', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.15">See what CAP could earn on your portfolio.</h2>
+    <div id="demo" class="col demo">
+      <h2>See what CAP could earn on your portfolio.</h2>
       <form id="demo-form" novalidate>
-        <div style="display: flex; flex-direction: column; gap: 14px">
+        <div class="fields">
           <label class="field">Full name<input type="text" name="name" autocomplete="name" placeholder="Jane Doe"></label>
           <label class="field">Work email<input type="email" name="email" autocomplete="email" placeholder="jane@company.com"></label>
           <label class="field">Company<input type="text" name="company" autocomplete="organization" placeholder="Alpha Properties"></label>
           <label class="field">Number of units<input type="text" name="units" autocomplete="off" placeholder="3,000"></label>
           <label class="field">Property management system<input type="text" name="pms" autocomplete="off" placeholder="AppFolio, Yardi, Buildium…"></label>
-          <button type="submit" style="height: 52px; margin-top: 6px; border: 0; background: #f8f8f7; color: #0f0e0d; font: inherit; font-weight: 500; font-size: 16px; cursor: pointer">Book my demo</button>
-          <div style="font-size: 12px; color: #c9c5c0; text-align: center">No need to move your building insurance.</div>
+          <button class="btn btn-light btn-block" type="submit">Book my demo</button>
+          <div class="demo-note">No need to move your building insurance.</div>
         </div>
       </form>
-      <p id="demo-sent" role="status" hidden style="margin: 0; font-size: 17px; line-height: 1.55">Thanks. This is a preview, so nothing was sent.</p>
+      <p id="demo-sent" role="status" hidden>Thanks. This is a preview, so nothing was sent.</p>
     </div>
   </div>
 </section>
 
-<section style="background: #f8f8f7; border-bottom: 1px solid #d8d6d2">
-  <div style="max-width: 1120px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-family: 'Tobias', Georgia, serif; font-size: 19px">
-    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">$50M raised from<img src="assets/img/investors.png" width="750" height="66" alt="Khosla Ventures, Sequoia, 8VC" style="width: auto; height: 20px; max-width: 100%"></div>
-    <div style="color: #4a4541">Protecting 1,200+ companies, including Flow.</div>
+<section class="proof">
+  <div class="proof-in">
+    <div class="proof-raise">$50M raised from<img src="assets/img/investors.png" width="750" height="66" alt="Khosla Ventures, Sequoia, 8VC" style="width: auto; height: 20px; max-width: 100%"></div>
+    <div>Protecting 1,200+ companies, including Flow.</div>
   </div>
 </section>
 
-<section style="background: #f8f8f7">
-  <div style="max-width: 1120px; margin: 0 auto; padding: 48px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px">
-    <a href="#revenue" class="cell" style="text-decoration: none"><h3>Meaningful revenue</h3><p>About $115K a year in net program income on 3,000 units.*</p></a>
-    <a href="#protection" class="cell" style="text-decoration: none"><h3>You’re protected</h3><p>Resident-caused damage is covered with no deductible.</p></a>
-    <a href="#pms" class="cell" style="text-decoration: none"><h3>Plugs into your PMS</h3><p>AppFolio, Yardi, RealPage, Buildium and more.</p></a>
-    <a href="#residents" class="cell" style="text-decoration: none"><h3>Easy for residents</h3><p>No app, no website, no account. Just a text.</p></a>
+<section>
+  <div class="wrap grid grid-4">
+    <a href="#revenue" class="card"><h3>Meaningful revenue</h3><p>About $115K a year in net program income on 3,000 units.*</p></a>
+    <a href="#protection" class="card"><h3>You’re protected</h3><p>Resident-caused damage is covered with no deductible.</p></a>
+    <a href="#pms" class="card"><h3>Plugs into your PMS</h3><p>AppFolio, Yardi, RealPage, Buildium and more.</p></a>
+    <a href="#residents" class="card"><h3>Easy for residents</h3><p>No app, no website, no account. Just a text.</p></a>
   </div>
 </section>
 
-<section id="revenue" style="background: #0f0e0d; color: #f8f8f7">
+<section class="dark" id="revenue">
   <div class="wrap">
-    <h2 class="h2" style="margin-bottom: 14px">Meaningful revenue from every enrolled unit.</h2>
-    <p style="margin: 0 0 44px; font-size: 17px; line-height: 1.6; color: #c9c5c0; max-width: 640px">You pay nothing. Move the sliders to see what your portfolio could earn, where state law permits.</p>
-    <div class="row" style="gap: 56px">
-      <div class="col" style="flex-basis: 420px; display: flex; flex-direction: column; gap: 22px">
+    <h2 class="h2">Meaningful revenue from every enrolled unit.</h2>
+    <p class="lead">You pay nothing. Move the sliders to see what your portfolio could earn, where state law permits.</p>
+    <div class="row">
+      <div class="col sliders">
         <label class="calc"><span><span>Units in your portfolio</span><strong id="out-units">3,000</strong></span><input type="range" min="100" max="20000" step="100" value="3000" id="calc-units"></label>
         <label class="calc"><span><span>Units enrolled in TLL</span><strong id="out-rate">40%</strong></span><input type="range" min="10" max="90" step="5" value="40" id="calc-rate"></label>
         <label class="calc"><span><span>Your net per enrolled unit each month</span><strong id="out-net">$8.00</strong></span><input type="range" min="1" max="12" step="0.5" value="8" id="calc-net"></label>
         <label class="calc"><span><span>Cap rate</span><strong id="out-cap">6%</strong></span><input type="range" min="4" max="9" step="0.25" value="6" id="calc-cap"></label>
       </div>
-      <div class="col" aria-live="polite" style="flex-basis: 360px; display: flex; flex-direction: column; gap: 30px; border: 1px solid #4a4541; padding: 36px">
-        <div><div style="font-family: 'Tobias', Georgia, serif; font-weight: 400; font-size: clamp(48px,7vw,76px); line-height: 1.05"><span id="out-annual">$115K</span></div><p class="stat-label">net program income a year</p></div>
-        <div><div style="font-family: 'Tobias', Georgia, serif; font-weight: 400; font-size: clamp(34px,4.5vw,48px); line-height: 1.05"><span id="out-value">~$1.9M</span></div><p class="stat-label">in implied asset value from that income</p></div>
-        <div><div style="font-family: 'Tobias', Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.05"><span id="out-enrolled">1,200</span></div><p class="stat-label">enrolled units</p></div>
+      <div class="col results" aria-live="polite">
+        <div><div class="num num-lg"><span id="out-annual">$115K</span></div><p class="stat-label">net program income a year</p></div>
+        <div><div class="num num-md"><span id="out-value">~$1.9M</span></div><p class="stat-label">in implied asset value from that income</p></div>
+        <div><div class="num"><span id="out-enrolled">1,200</span></div><p class="stat-label">enrolled units</p></div>
       </div>
     </div>
-    <p style="margin: 36px 0 0; font-size: 13px; line-height: 1.6; color: #c9c5c0">*Estimate only, not a quote. Income is enrolled units × your monthly net × 12, based on a $15 resident fee. Asset value is that income divided by the cap rate. State fee limits apply. Lenders and appraisers may value this differently.</p>
+    <p class="fineprint">*Estimate only, not a quote. Income is enrolled units × your monthly net × 12, based on a $15 resident fee. Asset value is that income divided by the cap rate. State fee limits apply. Lenders and appraisers may value this differently.</p>
   </div>
 </section>
 
-<section id="protection" style="background: #eeeeec">
+<section class="tint" id="protection">
   <div class="wrap">
-    <h2 class="h2" style="margin-bottom: 36px">Your property is protected.</h2>
-    <div class="row" style="align-items: stretch">
-      <div class="col" style="flex-basis: 340px; background: #0f0e0d; color: #f8f8f7; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
-        <div style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">On 3,000 units</div>
-        <div><div style="font-family: 'Tobias', Georgia, serif; font-weight: 400; font-size: clamp(72px,9vw,108px); line-height: 1">$90K</div><p style="margin: 12px 0 0; font-family: 'Tobias', Georgia, serif; font-weight: 400; font-size: 24px; line-height: 1.3">a year in losses that could stay off your books.</p></div>
-        <p style="margin: 0; border-top: 1px solid #4a4541; padding-top: 14px; font-size: 12px; line-height: 1.6; color: #c9c5c0">Illustration assumes 15 covered losses a year at $6,000 each, all below your property deductible.</p>
+    <h2 class="h2">Your property is protected.</h2>
+    <div class="row split">
+      <div class="col loss">
+        <div class="loss-basis">On 3,000 units</div>
+        <div><div class="num num-xl">$90K</div><p class="loss-text">a year in losses that could stay off your books.</p></div>
+        <p class="fineprint rule">Illustration assumes 15 covered losses a year at $6,000 each, all below your property deductible.</p>
       </div>
-      <div class="col" style="flex: 1.5 1 420px; background: #fff; border-radius: 20px; display: flex; flex-direction: column">
-        <div style="flex: 1; display: flex; gap: 20px; align-items: center; padding: 26px 32px; border-bottom: 1px solid #e4e2de"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z M8.5 12l2.5 2.5 4.5-5"></path></svg></span><div><h3 class="h3-tight">No deductible</h3><p class="body-sm">Covered resident-caused damage is paid from the first dollar, up to the program limit.</p></div></div>
-        <div style="flex: 1; display: flex; gap: 20px; align-items: center; padding: 26px 32px; border-bottom: 1px solid #e4e2de"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 4-4 6 7 M20 11v5h-5"></path></svg></span><div><h3 class="h3-tight">Fewer claims on your property policy</h3><p class="body-sm">Covered resident losses go to the program before your commercial policy.</p></div></div>
-        <div style="flex: 1; display: flex; gap: 20px; align-items: center; padding: 26px 32px"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8 M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10"></path></svg></span><div><h3 class="h3-tight">Built for 100% compliance</h3><p class="body-sm">We verify opt-outs, chase lapses and re-enroll units that fall out of compliance.</p></div></div>
+      <div class="col benefits">
+        <div class="benefit"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z M8.5 12l2.5 2.5 4.5-5"></path></svg></span><div><h3 class="h3">No deductible</h3><p class="body-sm">Covered resident-caused damage is paid from the first dollar, up to the program limit.</p></div></div>
+        <div class="benefit"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 4-4 6 7 M20 11v5h-5"></path></svg></span><div><h3 class="h3">Fewer claims on your property policy</h3><p class="body-sm">Covered resident losses go to the program before your commercial policy.</p></div></div>
+        <div class="benefit"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8 M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10"></path></svg></span><div><h3 class="h3">Built for 100% compliance</h3><p class="body-sm">We verify opt-outs, chase lapses and re-enroll units that fall out of compliance.</p></div></div>
       </div>
     </div>
-    <div style="margin-top: 24px; border: 1px solid #0f0e0d; border-radius: 20px; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+    <div class="addon">
       <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h9a1 1 0 0 1 1 1v13H8z M14 17v4H5V7h3 M11 8h4 M11 12h4"></path></svg></span>
-      <div style="flex: 1 1 320px; min-width: 0"><h3 class="h3-tight">Vendor and commercial tenant compliance</h3><p class="body-sm">Track certificates for your vendors and commercial tenants in the same place.</p></div>
-      <span style="font-size: 13px; font-weight: 500; background: #0f0e0d; color: #f8f8f7; border-radius: 999px; padding: 10px 18px">Optional · No extra charge</span>
+      <div class="addon-text"><h3 class="h3">Vendor and commercial tenant compliance</h3><p class="body-sm">Track certificates for your vendors and commercial tenants in the same place.</p></div>
+      <span class="tag">Optional · No extra charge</span>
     </div>
   </div>
 </section>
 
-<section id="pms" style="background: #f8f8f7">
+<section id="pms">
   <div class="wrap">
-    <h2 class="h2" style="margin-bottom: 14px">PMS integrations from day one.</h2>
-    <p style="margin: 0 0 36px; font-size: 17px; line-height: 1.6; color: #4a4541; max-width: 640px">Connect your property management system once and CAP works from your rent roll.</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+    <h2 class="h2">PMS integrations from day one.</h2>
+    <p class="lead">Connect your property management system once and CAP works from your rent roll.</p>
+    <div class="grid grid-tiles">
       <div class="pms-tile">AppFolio</div>
       <div class="pms-tile">Yardi</div>
       <div class="pms-tile">RealPage OneSite</div>
       <div class="pms-tile">Buildium</div>
       <div class="pms-tile">Rentec Direct</div>
-      <div style="border: 1px dashed #a8a49e; min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; font-weight: 500; font-size: 17px; color: #4a4541">More coming</div>
+      <div class="pms-tile pms-more">More coming</div>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-top: 44px">
+    <div class="grid grid-3 mt">
       <div class="cell"><h3>Leases sync</h3><p>New leases and move-ins flow in, so residents get the text without your team lifting a finger.</p></div>
       <div class="cell"><h3>Fee on the rent ledger</h3><p>The $15 posts alongside rent. No separate bill for residents or your staff.</p></div>
       <div class="cell"><h3>We handle the switch</h3><p>Lease language, setup and resident notices are done for you, free.</p></div>
@@ -135,20 +137,20 @@
   </div>
 </section>
 
-<section id="mcp" style="background: #0f0e0d; color: #f8f8f7">
-  <div class="wrap row" style="gap: 48px; align-items: center">
-    <div class="col" style="flex-basis: 380px; display: flex; flex-direction: column; gap: 16px">
+<section class="dark" id="mcp">
+  <div class="wrap row middle">
+    <div class="col copy">
       <h2 class="h2">Ask about compliance in your favorite AI tool.</h2>
-      <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #c9c5c0">Connect CAP to Claude, ChatGPT or another assistant that supports MCP (Model Context Protocol). Ask who is covered, who has lapsed and what expires next, and get an answer without pulling a report.</p>
-      <button type="button" data-toggle-animation style="align-self: flex-start; min-height: 44px; padding: 0 18px; border: 1px solid #f8f8f7; background: transparent; color: #f8f8f7; font: inherit; font-size: 14px; cursor: pointer">Pause animation</button>
+      <p class="lead">Connect CAP to Claude, ChatGPT or another assistant that supports MCP (Model Context Protocol). Ask who is covered, who has lapsed and what expires next, and get an answer without pulling a report.</p>
+      <button class="btn btn-sm btn-outline" type="button" data-toggle-animation>Pause animation</button>
     </div>
-    <div class="col" style="flex-basis: 480px" role="img" aria-label="Sample: a property manager asks an AI assistant which units’ renters insurance expired this month and whether they were enrolled. Four expired; three were enrolled in tenant liability and one verified a new policy. It also answers that net revenue was about $9,600 this month and that there were 15 program claims this year.">
-      <div style="background: #fff; color: #0f0e0d; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5" id="assistant">
+    <div class="col wide" role="img" aria-label="Sample: a property manager asks an AI assistant which units’ renters insurance expired this month and whether they were enrolled. Four expired; three were enrolled in tenant liability and one verified a new policy. It also answers that net revenue was about $9,600 this month and that there were 15 program claims this year.">
+      <div class="assistant" id="assistant">
         <div class="ai-q ai" data-at="1">Which units had renters insurance expire this month?</div>
-        <div class="ai" data-at="3" style="font-size: 13px; color: #6e6e73">✓ Checked CAP compliance</div>
+        <div class="ai ai-check" data-at="3">✓ Checked CAP compliance</div>
         <div class="ai" data-at="5">
-          <p style="margin: 0 0 10px">Four units at Maple Court so far in December:</p>
-          <div style="display: grid; grid-template-columns: 56px 80px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid #e4e2de; font-size: 12px; color: #6e6e73"><span class="medium">Unit</span><span>Expired</span><span>What happened</span></div>
+          <p class="ai-intro">Four units at Maple Court so far in December:</p>
+          <div class="ai-row ai-head"><span class="medium">Unit</span><span>Expired</span><span>What happened</span></div>
           <div class="ai-row"><span class="medium">3F</span><span>Dec 4</span><span>Enrolled in tenant liability Dec 5</span></div>
           <div class="ai-row"><span class="medium">5C</span><span>Dec 8</span><span>Verified a new policy Dec 8</span></div>
           <div class="ai-row"><span class="medium">4B</span><span>Dec 11</span><span>Enrolled in tenant liability Dec 12</span></div>
@@ -160,20 +162,20 @@
         <div class="ai" data-at="23">About <strong class="medium">$9,600</strong> net this month across your portfolio, from 1,200 enrolled units. That is a run rate of about $115K a year.</div>
         <div class="ai-q ai" data-at="28">How many claims have I had to make?</div>
         <div class="ai" data-at="31"><strong class="medium">15</strong> on the tenant liability program this year, about $90K in total. None went to your property policy.</div>
-        <div style="border: 1px solid #d8d6d2; border-radius: 999px; padding: 10px 16px; color: #6e6e73">Ask a follow-up…</div>
+        <div class="ai-input">Ask a follow-up…</div>
       </div>
-      <p style="margin: 10px 0 0; font-size: 12px; color: #a8a39d; text-align: center">Sample data for illustration.</p>
+      <p class="ai-note">Sample data for illustration.</p>
     </div>
   </div>
 </section>
 
-<section id="residents" style="background: #eeeeec">
+<section class="tint" id="residents">
   <div class="wrap">
   <h2 class="h2">Super easy for your residents.</h2>
-  <p style="margin: 14px 0 40px; font-size: 17px; line-height: 1.55; color: #4a4541; max-width: 620px">No app, website or account. Every resident gets the same first text, in one thread. Here are three ways a tenant can answer it, and what happens if their own policy lapses.</p>
-  <button type="button" data-toggle-animation style="margin: -24px 0 24px; min-height: 44px; padding: 0 18px; border: 1px solid #0f0e0d; background: transparent; font: inherit; font-weight: 400; font-size: 14px; cursor: pointer">Pause animation</button>
+  <p class="lead">No app, website or account. Every resident gets the same first text, in one thread. Here are three ways a tenant can answer it, and what happens if their own policy lapses.</p>
+  <button class="btn btn-sm btn-outline" type="button" data-toggle-animation>Pause animation</button>
   <div class="phones">
-    <div class="stack col">
+    <div class="col stack">
       <h3 class="h3">Tenant does nothing</h3>
       <div class="phone" role="img" aria-label="Sample iMessage: a resident is told they have been enrolled under their lease">
         <div class="bar"><svg class="nav back" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="av" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23V7l9-3v19M15 10l7 3v10M4 23h20M9 10h2M9 14h2M9 18h2M18 16h1M18 19h1"></path></svg></span><span class="name">Maple Court Leasing <span aria-hidden="true">›</span></span></div>
@@ -186,7 +188,7 @@
         <div class="input" aria-hidden="true"><span class="plus">+</span><span class="pill">iMessage</span></div>
       </div>
     </div>
-    <div class="stack col">
+    <div class="col stack">
       <h3 class="h3">Tenant verifies policy</h3>
       <div class="phone has-sheet" role="img" aria-label="Sample iMessage: a resident logs in to their renters insurance, the policy is verified and they are taken off the program">
         <div class="bar"><svg class="nav back" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="av" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23V7l9-3v19M15 10l7 3v10M4 23h20M9 10h2M9 14h2M9 18h2M18 16h1M18 19h1"></path></svg></span><span class="name">Maple Court Leasing <span aria-hidden="true">›</span></span></div>
@@ -217,7 +219,7 @@
         </div>
       </div>
     </div>
-    <div class="stack col">
+    <div class="col stack">
       <h3 class="h3">Tenant buys renters</h3>
       <div class="phone" role="img" aria-label="Sample iMessage: a resident opts out by buying renters insurance">
         <div class="bar"><svg class="nav back" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="av" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23V7l9-3v19M15 10l7 3v10M4 23h20M9 10h2M9 14h2M9 18h2M18 16h1M18 19h1"></path></svg></span><span class="name">Maple Court Leasing <span aria-hidden="true">›</span></span></div>
@@ -233,7 +235,7 @@
         <div class="input" aria-hidden="true"><span class="plus">+</span><span class="pill">iMessage</span></div>
       </div>
     </div>
-    <div class="stack col">
+    <div class="col stack">
       <h3 class="h3">Tenant’s policy expires</h3>
       <div class="phone" role="img" aria-label="Sample iMessage: a resident is warned their renters insurance is expiring, then is automatically enrolled in tenant liability when it lapses">
         <div class="bar"><svg class="nav back" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="av" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23V7l9-3v19M15 10l7 3v10M4 23h20M9 10h2M9 14h2M9 18h2M18 16h1M18 19h1"></path></svg></span><span class="name">Maple Court Leasing <span aria-hidden="true">›</span></span></div>
@@ -249,33 +251,33 @@
       </div>
     </div>
   </div>
-    <div style="margin-top: 56px">
-      <p style="margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #4a4541">Coming soon</p>
-      <h3 style="margin: 0 0 8px; font-family: 'Tobias', Georgia, serif; font-weight: 400; font-size: 32px">Optional add-ons for residents.</h3>
-      <p style="margin: 0 0 24px; font-size: 17px; line-height: 1.55; color: #4a4541; max-width: 620px">Residents can add extra coverage by text, when they sign or any time during the lease.</p>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-      <div class="card"><h3 class="h3-card">Pet liability</h3><p class="body-sm">For bites and other damage a resident’s pet causes to people or property.</p></div>
-      <div class="card"><h3 class="h3-card">Pet health</h3><p class="body-sm">Help with vet bills when a resident’s pet gets sick or hurt.</p></div>
-      <div class="card"><h3 class="h3-card">Jewelry</h3><p class="body-sm">Extra protection for rings, watches and other pieces worth more than a renters policy usually pays.</p></div>
+    <div class="addons">
+      <p class="eyebrow">Coming soon</p>
+      <h3 class="h2-sm">Optional add-ons for residents.</h3>
+      <p class="lead">Residents can add extra coverage by text, when they sign or any time during the lease.</p>
+      <div class="grid grid-3">
+      <div class="card"><h3 class="h3">Pet liability</h3><p class="body-sm">For bites and other damage a resident’s pet causes to people or property.</p></div>
+      <div class="card"><h3 class="h3">Pet health</h3><p class="body-sm">Help with vet bills when a resident’s pet gets sick or hurt.</p></div>
+      <div class="card"><h3 class="h3">Jewelry</h3><p class="body-sm">Extra protection for rings, watches and other pieces worth more than a renters policy usually pays.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="wrap row" style="gap: 48px">
-  <div class="col" style="flex-basis: 420px; display: flex; flex-direction: column; gap: 18px">
+<section class="wrap row">
+  <div class="col copy">
     <h2 class="h2">Your TLL data works on the rest of your insurance.</h2>
-    <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4a4541">The program shows where resident losses happen, what causes them and which properties fall behind. We turn that into proactive recommendations to save on property and general liability insurance.</p>
+    <p class="lead">The program shows where resident losses happen, what causes them and which properties fall behind. We turn that into proactive recommendations to save on property and general liability insurance.</p>
   </div>
-  <div class="col" style="flex-basis: 420px; display: flex; flex-direction: column; gap: 24px">
+  <div class="col copy">
     <div class="cell"><h3>Property</h3><p>Use loss patterns to revisit deductibles and target fixes, like leak sensors where water claims repeat.</p></div>
     <div class="cell"><h3>General liability</h3><p>Flag recurring hazards before they turn into claims.</p></div>
     <div class="cell"><h3>Renewal</h3><p>Show underwriters your compliance rate and claims history by property.</p></div>
   </div>
 </section>
 
-<section class="wrap" style="max-width: 860px">
-  <h2 class="h2" style="margin-bottom: 28px">Questions</h2>
+<section class="wrap faq">
+  <h2 class="h2">Questions</h2>
   <details open=""><summary>Do residents need an app or an account?</summary><p class="answer">No. They reply to a text or email.</p></details>
   <details><summary>Can residents opt out?</summary><p class="answer">Yes. They can verify their own renters insurance or buy a policy through us, both by text.</p></details>
   <details><summary>Does the program cover a resident's belongings?</summary><p class="answer">No. It covers resident-caused damage to your property. It is not renters insurance.</p></details>
@@ -283,22 +285,21 @@
   <details><summary>When can we launch?</summary><p class="answer">Launches start in 2027. We're booking portfolios now.</p></details>
 </section>
 
-<section style="position: relative; overflow: hidden; background: #e0deda">
-  <svg aria-hidden="true" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M150 320V90H216V320M150 90L174 78H240L216 90M240 78V308L216 320M150 306H216L240 294M150 292H216L240 280M150 278H216L240 266M150 264H216L240 252M150 250H216L240 238M150 236H216L240 224M150 222H216L240 210M150 208H216L240 196M150 194H216L240 182M150 180H216L240 168M150 166H216L240 154M150 152H216L240 140M150 138H216L240 126M150 124H216L240 112M150 110H216L240 98M150 96H216L240 84M172 320V90M194 320V90M262 320V28H306V320M262 28L282 18H326L306 28M326 18V310L306 320M262 306H306L326 296M262 292H306L326 282M262 278H306L326 268M262 264H306L326 254M262 250H306L326 240M262 236H306L326 226M262 222H306L326 212M262 208H306L326 198M262 194H306L326 184M262 180H306L326 170M262 166H306L326 156M262 152H306L326 142M262 138H306L326 128M262 124H306L326 114M262 110H306L326 100M262 96H306L326 86M262 82H306L326 72M262 68H306L326 58M262 54H306L326 44M262 40H306L326 30M284 320V28M330 320V200H450V320M330 200L364 184H484L450 200M484 184V304L450 320M330 306H450L484 290M330 292H450L484 276M330 278H450L484 262M330 264H450L484 248M330 250H450L484 234M330 236H450L484 220M330 222H450L484 206M330 208H450L484 192M352 320V200M374 320V200M396 320V200M418 320V200M470 320V250H620V320M470 250L510 232H660L620 250M660 232V302L620 320M470 306H620L660 288M470 292H620L660 274M470 278H620L660 260M470 264H620L660 246M492 320V250M514 320V250M536 320V250M558 320V250M580 320V250M720 320V130H790V320M720 130L746 117H816L790 130M816 117V307L790 320M720 306H790L816 293M720 292H790L816 279M720 278H790L816 265M720 264H790L816 251M720 250H790L816 237M720 236H790L816 223M720 222H790L816 209M720 208H790L816 195M720 194H790L816 181M720 180H790L816 167M720 166H790L816 153M720 152H790L816 139M720 138H790L816 125M742 320V130M764 320V130M800 320V80H844V320M800 80L818 71H862L844 80M862 71V311L844 320M800 306H844L862 297M800 292H844L862 283M800 278H844L862 269M800 264H844L862 255M800 250H844L862 241M800 236H844L862 227M800 222H844L862 213M800 208H844L862 199M800 194H844L862 185M800 180H844L862 171M800 166H844L862 157M800 152H844L862 143M800 138H844L862 129M800 124H844L862 115M800 110H844L862 101M800 96H844L862 87M800 82H844L862 73M822 320V80M880 320V34H976V320M880 34L926 10H1022L976 34M1022 10V296L976 320M880 306H976L1022 282M880 292H976L1022 268M880 278H976L1022 254M880 264H976L1022 240M880 250H976L1022 226M880 236H976L1022 212M880 222H976L1022 198M880 208H976L1022 184M880 194H976L1022 170M880 180H976L1022 156M880 166H976L1022 142M880 152H976L1022 128M880 138H976L1022 114M880 124H976L1022 100M880 110H976L1022 86M880 96H976L1022 72M880 82H976L1022 58M880 68H976L1022 44M880 54H976L1022 30M880 40H976L1022 16M902 320V34M924 320V34M946 320V34M960 320V130H1090V320M960 130L1030 94H1160L1090 130M1160 94V284L1090 320M960 306H1090L1160 270M960 292H1090L1160 256M960 278H1090L1160 242M960 264H1090L1160 228M960 250H1090L1160 214M960 236H1090L1160 200M960 222H1090L1160 186M960 208H1090L1160 172M960 194H1090L1160 158M960 180H1090L1160 144M960 166H1090L1160 130M960 152H1090L1160 116M960 138H1090L1160 102M982 320V130M1004 320V130M1026 320V130M1048 320V130M1040 320V-10H1130V320M1040 -10L1100 -40H1190L1130 -10M1190 -40V290L1130 320M1040 306H1130L1190 276M1040 292H1130L1190 262M1040 278H1130L1190 248M1040 264H1130L1190 234M1040 250H1130L1190 220M1040 236H1130L1190 206M1040 222H1130L1190 192M1040 208H1130L1190 178M1040 194H1130L1190 164M1040 180H1130L1190 150M1040 166H1130L1190 136M1040 152H1130L1190 122M1040 138H1130L1190 108M1040 124H1130L1190 94M1040 110H1130L1190 80M1040 96H1130L1190 66M1040 82H1130L1190 52M1040 68H1130L1190 38M1040 54H1130L1190 24M1040 40H1130L1190 10M1040 26H1130L1190 -4M1040 12H1130L1190 -18M1040 -2H1130L1190 -32M1062 320V-10M1084 320V-10M1106 320V-10M1140 320V70H1260V320M1140 70L1220 28H1340L1260 70M1340 28V278L1260 320M1140 306H1260L1340 264M1140 292H1260L1340 250M1140 278H1260L1340 236M1140 264H1260L1340 222M1140 250H1260L1340 208M1140 236H1260L1340 194M1140 222H1260L1340 180M1140 208H1260L1340 166M1140 194H1260L1340 152M1140 180H1260L1340 138M1140 166H1260L1340 124M1140 152H1260L1340 110M1140 138H1260L1340 96M1140 124H1260L1340 82M1140 110H1260L1340 68M1140 96H1260L1340 54M1140 82H1260L1340 40M1162 320V70M1184 320V70M1206 320V70M1228 320V70M1230 320V-20H1330V320M1230 -20L1296 -54H1396L1330 -20M1396 -54V286L1330 320M1230 306H1330L1396 272M1230 292H1330L1396 258M1230 278H1330L1396 244M1230 264H1330L1396 230M1230 250H1330L1396 216M1230 236H1330L1396 202M1230 222H1330L1396 188M1230 208H1330L1396 174M1230 194H1330L1396 160M1230 180H1330L1396 146M1230 166H1330L1396 132M1230 152H1330L1396 118M1230 138H1330L1396 104M1230 124H1330L1396 90M1230 110H1330L1396 76M1230 96H1330L1396 62M1230 82H1330L1396 48M1230 68H1330L1396 34M1230 54H1330L1396 20M1230 40H1330L1396 6M1230 26H1330L1396 -8M1230 12H1330L1396 -22M1230 -2H1330L1396 -36M1230 -16H1330L1396 -50M1252 320V-20M1274 320V-20M1296 320V-20M1330 320V40H1420V320M1330 40L1390 10H1480L1420 40M1480 10V290L1420 320M1330 306H1420L1480 276M1330 292H1420L1480 262M1330 278H1420L1480 248M1330 264H1420L1480 234M1330 250H1420L1480 220M1330 236H1420L1480 206M1330 222H1420L1480 192M1330 208H1420L1480 178M1330 194H1420L1480 164M1330 180H1420L1480 150M1330 166H1420L1480 136M1330 152H1420L1480 122M1330 138H1420L1480 108M1330 124H1420L1480 94M1330 110H1420L1480 80M1330 96H1420L1480 66M1330 82H1420L1480 52M1330 68H1420L1480 38M1330 54H1420L1480 24M1352 320V40M1374 320V40M1396 320V40" fill="none" stroke="#ffffff" stroke-width="1" opacity=".75"></path></svg>
-  <div class="wrap" style="position: relative; min-height: 310px; padding-top: 64px; padding-bottom: 64px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px">
-    <h2 class="h2" style="font-size: clamp(32px,4.4vw,52px); max-width: 800px">A new standard for real estate, before your next renewal.</h2>
-    <a href="#demo" style="background: #0f0e0d; color: #f8f8f7; border-radius: 3px; text-decoration: none; padding: 17px 34px; font-weight: 500">Book my demo</a>
+<section class="closing">
+  <div class="wrap closing-in">
+    <h2 class="h2">A new standard for real estate, before your next renewal.</h2>
+    <a class="btn" href="#demo">Book my demo</a>
   </div>
 </section>
 
-<footer style="background: #f8f8f7; color: #0f0e0d; padding: 64px 32px 48px">
-  <div style="max-width: 1056px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
-    <img src="assets/img/withcoverage-logo.png" width="408" height="78" alt="WithCoverage" style="width: auto; height: 22px; align-self: flex-start; filter: invert(1) brightness(1.1); mix-blend-mode: multiply">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #6e6e73">
+<footer class="site-footer">
+  <div class="site-footer-in">
+    <img class="footer-logo" src="assets/img/withcoverage-logo.png" width="408" height="78" alt="WithCoverage">
+    <div class="footer-row">
       <span>Copyright 2026</span>
-      <span style="display: flex; gap: 32px"><a href="https://www.withcoverage.com/legal/terms" target="_blank" rel="noopener" style="color: #6e6e73; text-decoration: none">Terms of Service</a><a href="https://www.withcoverage.com/legal/privacy" target="_blank" rel="noopener" style="color: #6e6e73; text-decoration: none">Privacy Policy</a></span>
+      <span class="footer-links"><a href="https://www.withcoverage.com/legal/terms" target="_blank" rel="noopener">Terms of Service</a><a href="https://www.withcoverage.com/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a></span>
     </div>
-    <div style="font-size: 12px; line-height: 1.6; color: #6e6e73">Program terms, limits and availability vary by state.</div>
+    <div>Program terms, limits and availability vary by state.</div>
   </div>
 </footer>
 </div>

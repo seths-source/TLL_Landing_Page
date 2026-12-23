@@ -3,6 +3,13 @@
 
 const $ = (id) => document.getElementById(id);
 
+/* ---------- Header ---------- */
+// Hidden at the top of the page, slides in after a little scrolling.
+const header = document.querySelector('.site-header');
+const showHeader = () => header.classList.toggle('shown', scrollY > 120);
+addEventListener('scroll', showHeader, { passive: true });
+showHeader();
+
 /* ---------- Demo form ---------- */
 // Preview only: nothing is sent yet. Send the form's data here before launch.
 $('demo-form').addEventListener('submit', (e) => {
