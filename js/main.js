@@ -39,30 +39,33 @@ function calculate() {
 calculate();
 
 /* ---------- Looping demos ---------- */
-// One shared clock drives every demo. data-at is the tick an item appears on,
-// data-cycle is how many ticks a text thread runs before it starts over.
+// Each demo has its own clock. It starts the first time the demo scrolls into
+// view and waits while it is off screen, so visitors see it from the beginning.
+// data-at is the tick an item appears on; data-cycle is the length of the loop.
 const TICK_MS = 650;
 const TYPING_TICKS = 2;
-const VERIFY_CYCLE = 20;
-const ASSISTANT_CYCLE = 40;
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const threads = [...document.querySelectorAll('.msgs[data-cycle]')].map((el) => ({
-  cycle: Number(el.dataset.cycle),
-  messages: [...el.querySelectorAll('[data-at]')].map((m) => ({
-    el: m, bubble: m.querySelector('.b'), at: Number(m.dataset.at), incoming: m.classList.contains('in'),
-  })),
-}));
-const assistant = [...$('assistant').querySelectorAll('[data-at]')];
 const sheet = $('verify');
-
-let tick = 96;
 let paused = false;
 
-function drawSheet(still) {
-  const t = tick % VERIFY_CYCLE;
+const demos = [...document.querySelectorAll('[data-cycle]')].map((el) => ({
+  el,
+  cycle: Number(el.dataset.cycle),
+  tick: 0,
+  visible: false,
+  sheet: el.parentElement.contains(sheet) ? sheet : null,
+  items: [...el.querySelectorAll('[data-at]')].map((item) => ({
+    el: item,
+    target: item.querySelector('.b') || item,
+    at: Number(item.dataset.at),
+    typing: item.classList.contains('in'),
+  })),
+}));
+
+function drawSheet(t, still) {
   const set = (key, text) => { sheet.querySelector(`[data-v="${key}"]`).textContent = text; };
-  sheet.hidden = still || t < 9 || t >= 16;
+  sheet.classList.toggle('open', !still && t >= 9 && t < 17);
   sheet.querySelector('[data-step="login"]').hidden = t >= 14;
   sheet.querySelector('[data-step="done"]').hidden = t < 14;
   set('insurer', t >= 10 ? 'Your insurer' : 'Choose');
@@ -71,19 +74,23 @@ function drawSheet(still) {
   set('button', t >= 13 ? 'Pulling your policy…' : 'Log in and verify');
 }
 
-function draw() {
+function draw(demo) {
   const still = reducedMotion.matches; // show everything, no motion
-  for (const { cycle, messages } of threads) {
-    const t = tick % cycle;
-    for (const { el, bubble, at, incoming } of messages) {
-      bubble.classList.toggle('on', still || t >= at);
-      el.classList.toggle('typing', !still && incoming && t >= at - TYPING_TICKS && t < at);
-    }
+  const t = demo.tick;
+  for (const { el, target, at, typing } of demo.items) {
+    target.classList.toggle('on', still || t >= at);
+    el.classList.toggle('typing', !still && typing && t >= at - TYPING_TICKS && t < at);
   }
-  const t = tick % ASSISTANT_CYCLE;
-  assistant.forEach((el) => el.classList.toggle('on', still || t >= Number(el.dataset.at)));
-  drawSheet(still);
+  if (demo.sheet) drawSheet(t, still);
 }
+const drawAll = () => demos.forEach(draw);
+
+const inView = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    demos.find((d) => d.el === entry.target).visible = entry.isIntersecting;
+  }
+}, { threshold: 0.3 });
+demos.forEach((d) => inView.observe(d.el));
 
 const toggles = document.querySelectorAll('[data-toggle-animation]');
 toggles.forEach((button) => button.addEventListener('click', () => {
@@ -91,10 +98,13 @@ toggles.forEach((button) => button.addEventListener('click', () => {
   toggles.forEach((b) => { b.textContent = paused ? 'Play animation' : 'Pause animation'; });
 }));
 
-reducedMotion.addEventListener('change', draw);
+reducedMotion.addEventListener('change', drawAll);
 setInterval(() => {
   if (paused || reducedMotion.matches) return;
-  tick += 1;
-  draw();
+  for (const demo of demos) {
+    if (!demo.visible) continue;
+    demo.tick = (demo.tick + 1) % demo.cycle;
+    draw(demo);
+  }
 }, TICK_MS);
-draw();
+drawAll();
