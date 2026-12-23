@@ -25,6 +25,8 @@ h1{font-size:clamp(32px,3.6vw,46px);line-height:1.07}
 .h2-sm{font-size:clamp(26px,2.6vw,30px);line-height:1.15}
 .h3,.cell h3,.card h3{font-size:16px;line-height:1.25;font-weight:400;color:var(--ink)}
 .lead{font-size:17px;line-height:1.5;color:var(--muted);max-width:640px}
+.subhead{font-family:var(--serif);font-size:clamp(20px,2vw,24px);line-height:1.25;letter-spacing:-.01em;color:var(--heading)}
+.subhead+.lead{margin-top:-12px}
 .eyebrow{font-size:15px;line-height:1.5;color:var(--muted)}
 .body-sm,.cell p,.card p{font-size:14.5px;line-height:1.45;color:var(--muted)}
 .fineprint{font-size:12.25px;line-height:1.5;color:var(--muted-dark)}
@@ -127,6 +129,21 @@ a.card:hover{border-color:var(--muted-dark)}
 .addon{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:20px}
 .addon-text{flex:1 1 260px;min-width:0}
 .tag{font-size:12.25px;background:var(--tint);color:var(--ink);border-radius:2px;padding:9px 14px}
+
+/* Verification */
+.verify-row{align-items:center}
+.coverage{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:16px;font-size:14.5px}
+.coverage-head,.coverage-row{display:flex;justify-content:space-between;gap:12px}
+.coverage-head{color:var(--muted)}
+.coverage .num{font-size:clamp(36px,4.4vw,52px)}
+.coverage .body-sm{margin-top:6px}
+.coverage-bar{display:flex;gap:2px;height:10px}
+.coverage-bar i{flex:72;background:var(--ink);border-radius:1px}
+.coverage-bar i+i{flex:48;background:var(--muted-dark)}
+.coverage-row{border-top:1px solid var(--line);padding-top:14px}
+.key{display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:1px;background:var(--muted-dark)}
+.key-own{background:var(--ink)}
+.sample-note{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
 
 /* Residents */
 .phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:20px}
