@@ -172,7 +172,8 @@
       <button class="btn btn-sm btn-outline" type="button" data-toggle-animation>Pause animation</button>
     </div>
     <div class="col wide" role="img" aria-label="Sample: a property manager asks an AI assistant which units’ renters insurance expired this month and whether they were enrolled. Four expired; three were enrolled in tenant liability and one verified a new policy. It also answers that net revenue was about $9,600 this month and that there were 15 program claims this year.">
-      <div class="assistant" id="assistant" data-cycle="42">
+      <div class="assistant">
+        <div class="ai-msgs" id="assistant" data-cycle="42">
         <div class="ai-q ai" data-at="1">Which units had renters insurance expire this month?</div>
         <div class="ai ai-check" data-at="3">✓ Checked CAP compliance</div>
         <div class="ai" data-at="5">
@@ -189,6 +190,7 @@
         <div class="ai" data-at="23">About <strong class="medium">$9,600</strong> net this month across your portfolio, from 1,200 enrolled units. That is a run rate of about $115K a year.</div>
         <div class="ai-q ai" data-at="28">How many claims have I had to make?</div>
         <div class="ai" data-at="31"><strong class="medium">15</strong> on the tenant liability program this year, about $90K in total. None went to your property policy.</div>
+        </div>
         <div class="ai-input">Ask a follow-up…</div>
       </div>
       <p class="ai-note">Sample data for illustration.</p>
@@ -224,7 +226,7 @@
             <div class="in" data-at="0"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="b">Hey Carl, per your lease you have been enrolled in tenant liability. It covers up to $100K of damage you cause.</div></div>
             <div class="out" data-at="3"><div class="b">I already have renters insurance, does that count?</div></div>
             <div class="in" data-at="6"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="b">It should! Tap below, pick your insurer and log in. We'll pull the policy straight from them.</div></div>
-            <div class="in" data-at="8"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="b pay">🔒 Verify my insurance</div></div>
+            <div class="in" data-at="8" data-tap><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="b pay">🔒 Verify my insurance</div></div>
             <div class="in" data-at="18"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="b">Verified ✅ $100,000 liability, active through Dec 2027. You're off the program.</div></div>
         </div>
         <div class="input" aria-hidden="true"><span class="plus">+</span><span class="pill">iMessage</span></div>
@@ -256,7 +258,7 @@
             <div class="out" data-at="3"><div class="b">I'd rather get my own renters insurance. Can you help?</div></div>
             <div class="in" data-at="7"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="b">For sure, we can do it right here. For your unit it's about $16/mo.</div></div>
             <div class="out" data-at="9"><div class="b">sounds good</div></div>
-            <div class="in" data-at="13"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="b pay">🔒 Pay $16.00</div></div>
+            <div class="in" data-at="13" data-tap><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="b pay">🔒 Pay $16.00</div></div>
             <div class="in" data-at="17"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="b">You're all set. Your policy is active and we've taken you off the program.</div></div>
         </div>
         <div class="input" aria-hidden="true"><span class="plus">+</span><span class="pill">iMessage</span></div>

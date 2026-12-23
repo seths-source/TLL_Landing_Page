@@ -174,9 +174,6 @@ a.card:hover{border-color:var(--muted-dark)}
 
 /* Assistant demo */
 .assistant{background:#fff;color:var(--ink);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:14px;font-size:14.5px;line-height:1.5}
-.ai{transition:opacity .35s}
-.js .ai{opacity:0}
-.js .ai.on{opacity:1}
 .ai-q{align-self:flex-end;background:var(--tint);border-radius:var(--radius);padding:10px 14px;max-width:85%}
 .ai-check{font-size:13px;color:var(--muted)}
 .ai-intro{margin-bottom:10px}
@@ -207,10 +204,7 @@ a.card:hover{border-color:var(--muted-dark)}
 .stamp{align-self:center;font-size:11px;color:#6e6e73}
 .in,.out{position:relative;display:flex;max-width:82%;flex:none}
 .in{align-self:flex-start}.out{align-self:flex-end}
-.b{position:relative;padding:8px 13px;border-radius:19px;transition:opacity .25s,transform .3s cubic-bezier(.3,1.4,.6,1)}
-/* Hidden until main.js reveals them, so everything still shows without JavaScript. */
-.js .b{opacity:0;transform:translateY(10px) scale(.92)}
-.js .b.on{opacity:1;transform:none}
+.b{position:relative;padding:8px 13px;border-radius:19px}
 .b{white-space:pre-line}
 .out .b.doc{background:#fff;color:#000;border:1px solid #d1d1d6;min-width:200px}
 .out .b.doc::after{display:none}
@@ -222,7 +216,7 @@ a.card:hover{border-color:var(--muted-dark)}
 .in .b::after{left:-5px;background:#e9e9eb;clip-path:path('M12 0 C11 8 7 13 0 14 C5 15 10 13 12 11 Z')}
 .out .b::after{right:-5px;background:#0070e0;clip-path:path('M0 0 C1 8 5 13 12 14 C7 15 2 13 0 11 Z')}
 .dots{display:none}
-.typing .dots{position:absolute;left:0;top:0;display:flex;gap:4px;padding:13px 14px;background:#e9e9eb;border-radius:19px}
+.typing .dots{width:max-content;display:flex;gap:4px;padding:13px 14px;background:#e9e9eb;border-radius:19px}
 .dots i{width:7px;height:7px;border-radius:50%;background:#8e8e93;animation:blink 1s infinite}
 .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,100%{opacity:.35}40%{opacity:1}}
@@ -231,6 +225,41 @@ a.card:hover{border-color:var(--muted-dark)}
 .pill{flex:1;border:1px solid #d1d1d6;border-radius:18px;padding:6px 12px;color:#6e6e73}
 .sheet-step{display:flex;flex-direction:column;gap:9px}
 .sf b{font-weight:inherit}
+
+/* Live chat behaviour (main.js adds .live) */
+.live{overflow:hidden}
+.msgs.live{display:block;padding:0}
+.track{display:flex;flex-direction:column;gap:10px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.msgs .track{padding:16px 16px 12px}
+.ai-msgs .track,.ai-msgs{display:flex;flex-direction:column;gap:14px}
+.ai-msgs.live{display:block}
+.track.ending{opacity:0}
+.typing .b,.typing>:not(.dots){display:none}
+.live .b{animation:pop .32s cubic-bezier(.3,1.4,.6,1)}
+.live .in .b{transform-origin:bottom left}
+.live .out .b{transform-origin:bottom right}
+.live .ai{animation:rise .3s ease}
+.live [data-tap] .b{animation:pop .32s cubic-bezier(.3,1.4,.6,1),tap .35s ease .75s}
+.out{flex-direction:column;align-items:flex-end}
+.out small{font-size:10.5px;color:#8e8e93;margin-top:4px;animation:rise .3s ease}
+.pill,.ai-input{min-width:0;overflow:hidden;white-space:nowrap}
+.pill{height:32px;box-sizing:border-box;line-height:18px}
+.composing .pill,.composing .ai-input{color:var(--ink)}
+.composing .pill::after,.composing .ai-input::after{content:'';display:inline-block;width:1.5px;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#0070e0;animation:caret .9s steps(1) infinite}
+.input::after{content:'↑';flex:none;width:28px;height:28px;margin-left:-4px;border-radius:50%;background:#0070e0;color:#fff;font-weight:600;font-size:16px;line-height:28px;text-align:center;display:none}
+.input.composing::after{display:block}
+.checking::before{content:'';display:inline-block;width:10px;height:10px;margin-right:7px;border:1.5px solid #d4d2ce;border-top-color:var(--ink);border-radius:50%;vertical-align:-1px;animation:spin .7s linear infinite}
+.paused .dots i,.paused .checking::before,.paused .pill::after,.paused .ai-input::after{animation-play-state:paused}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.9)}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+@keyframes tap{50%{transform:scale(.94);opacity:.7}}
+@keyframes caret{50%{opacity:0}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:no-preference){
+  .msgs.live{flex:none;height:400px}
+  .hero .msgs.live{height:320px}
+  .ai-msgs.live{height:430px}
+}
 
 /* Visitors who ask for less motion get none */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
