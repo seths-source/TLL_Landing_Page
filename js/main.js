@@ -4,31 +4,16 @@
 const $ = (id) => document.getElementById(id);
 
 /* ---------- Header ---------- */
-// Slides in once the hero button has scrolled out of view.
+// Shown between the hero button and the demo form, so it never covers the form.
 const header = document.querySelector('.site-header');
-const showHeader = () => header.classList.toggle('shown', document.querySelector('.hero-btn').getBoundingClientRect().bottom < 0);
+const heroButton = document.querySelector('.hero-btn');
+const showHeader = () => header.classList.toggle('shown',
+  heroButton.getBoundingClientRect().bottom < 0 && $('demo').getBoundingClientRect().top > innerHeight * 0.75);
 addEventListener('scroll', showHeader, { passive: true });
 addEventListener('resize', showHeader);
 showHeader();
 
 /* ---------- Demo form ---------- */
-const demoDialog = $('demo');
-document.querySelectorAll('a[href="#demo"]').forEach((link) => link.addEventListener('click', (e) => {
-  e.preventDefault();
-  demoDialog.showModal();
-}));
-demoDialog.querySelector('.demo-close').addEventListener('click', () => demoDialog.close());
-// A press on the dimmed page closes it. Presses inside the form have another target or land within its box.
-demoDialog.addEventListener('mousedown', (e) => {
-  const box = demoDialog.getBoundingClientRect();
-  const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
-  if (e.target === demoDialog && !inside) demoDialog.close();
-});
-demoDialog.addEventListener('close', () => {
-  $('demo-form').hidden = false;
-  $('demo-sent').hidden = true;
-});
-
 // Preview only: nothing is sent yet. Send the form's data here before launch.
 $('demo-form').addEventListener('submit', (e) => {
   e.preventDefault();
