@@ -34,32 +34,16 @@
         <p class="eyebrow">Tenant legal liability for property managers</p>
       </div>
       <h1>Drive revenue and reduce your total cost&nbsp;of&nbsp;risk, <span class="mark">for free.</span></h1>
-      <p class="subhead">Manage risk across your whole portfolio in one place.</p>
-      <div class="phone" style="max-width: 420px" role="img" aria-label="Sample iMessage: a resident is told they have been enrolled under their lease and how to opt out">
-        <div class="bar"><svg class="nav back" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="av" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#f8f8f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23V7l9-3v19M15 10l7 3v10M4 23h20M9 10h2M9 14h2M9 18h2M18 16h1M18 19h1"></path></svg></span><span class="name">Maple Court Leasing <span aria-hidden="true">›</span></span></div>
-        <div class="msgs" data-cycle="20">
-          <div class="stamp">Today 9:41 AM</div>
-            <div class="in" data-at="2"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="b">Hey Carl, it's the leasing office at Maple Court. Per your lease, you have been enrolled in our tenant liability program.</div></div>
-            <div class="in" data-at="6"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="b">You're covered up to $100K for damage you cause to the apartment, like a kitchen fire or water leaking into the unit below. Want your own things covered too, or already have a policy? Just text us.</div></div>
-            <div class="out" data-at="10"><div class="b">oh ok. I think I have one, let me find it</div></div>
-        </div>
-        <div class="input" aria-hidden="true"><span class="plus">+</span><span class="pill">iMessage</span></div>
-      </div>
+      <p class="lead">CAP makes sure every unit you manage has liability coverage. Residents without their own policy are enrolled through their lease, so you’re protected when they damage your property, and you earn income on every enrolled unit.</p>
+      <a class="btn hero-btn" href="#demo">Book my demo</a>
     </div>
-    <div id="demo" class="col demo">
-      <h2>See what CAP could earn on your portfolio.</h2>
-      <form id="demo-form" novalidate>
-        <div class="fields">
-          <label class="field">Full name<input type="text" name="name" autocomplete="name" placeholder="Jane Doe"></label>
-          <label class="field">Work email<input type="email" name="email" autocomplete="email" placeholder="jane@company.com"></label>
-          <label class="field">Company<input type="text" name="company" autocomplete="organization" placeholder="Alpha Properties"></label>
-          <label class="field">Number of units<input type="text" name="units" autocomplete="off" placeholder="3,000"></label>
-          <label class="field">Property management system<input type="text" name="pms" autocomplete="off" placeholder="AppFolio, Yardi, Buildium…"></label>
-          <button class="btn btn-light btn-block" type="submit">Book my demo</button>
-          <div class="demo-note">No need to move your building insurance.</div>
-        </div>
-      </form>
-      <p id="demo-sent" role="status" hidden>Thanks. This is a preview, so nothing was sent.</p>
+    <div class="col how">
+      <h2 class="h2-sm">How it works</h2>
+      <ol>
+        <li><h3 class="h3">Your lease requires coverage</h3><p class="body-sm">We give you the lease language and handle setup and resident notices.</p></li>
+        <li><h3 class="h3">Every unit gets covered</h3><p class="body-sm">Residents show their own policy, or they’re enrolled for $15 a month, billed with rent.</p></li>
+        <li><h3 class="h3">You’re protected and paid</h3><p class="body-sm">Covered resident damage is paid up to $100K with no deductible, and you earn on each enrolled unit.</p></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -340,6 +324,23 @@
     <div>Program terms, limits and availability vary by state.</div>
   </div>
 </footer>
+
+<dialog id="demo" class="demo" aria-labelledby="demo-title">
+  <button class="demo-close" type="button" aria-label="Close">×</button>
+  <h2 id="demo-title">See what CAP could earn on your portfolio.</h2>
+  <form id="demo-form" novalidate>
+    <div class="fields">
+      <label class="field">Full name<input type="text" name="name" autocomplete="name" placeholder="Jane Doe"></label>
+      <label class="field">Work email<input type="email" name="email" autocomplete="email" placeholder="jane@company.com"></label>
+      <label class="field">Company<input type="text" name="company" autocomplete="organization" placeholder="Alpha Properties"></label>
+      <label class="field">Number of units<input type="text" name="units" autocomplete="off" placeholder="3,000"></label>
+      <label class="field">Property management system<input type="text" name="pms" autocomplete="off" placeholder="AppFolio, Yardi, Buildium…"></label>
+      <button class="btn btn-light btn-block" type="submit">Book my demo</button>
+      <div class="demo-note">No need to move your building insurance.</div>
+    </div>
+  </form>
+  <p id="demo-sent" role="status" hidden>Thanks. This is a preview, so nothing was sent.</p>
+</dialog>
 </div>
 </body>
 </html>

@@ -93,16 +93,32 @@ h1{font-size:clamp(32px,3.6vw,46px);line-height:1.07}
 /* Hero */
 .hero,.closing{background:#dcdad4 url('../assets/img/skyline.svg') center bottom/max(1440px,100%) auto no-repeat}
 .hero{background-image:url('../assets/img/skyline.svg'),linear-gradient(#e9e8e5,#d5d2cb);background-size:max(1440px,100%) auto,100% 100%}
-.hero-in{padding-top:56px;padding-bottom:56px;align-items:flex-start}
+.hero-in{padding-top:56px;padding-bottom:56px;align-items:center}
 .hero-copy{flex-basis:500px;display:flex;flex-direction:column;gap:24px}
-.hero .phone{width:100%;max-width:420px}
+.hero-btn{align-self:flex-start}
+.hero .lead{max-width:540px;color:#57534f}
+.how{flex-basis:360px;max-width:470px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 30px 10px}
+.how ol{list-style:none;counter-reset:step;margin:16px 0 0;padding:0}
+.how li{counter-increment:step;position:relative;padding:18px 0 20px 40px;border-top:1px solid var(--line)}
+.how li::before{content:counter(step);position:absolute;left:0;top:14px;font-family:var(--serif);font-size:24px;line-height:1.15}
+.how p{margin-top:6px}
 .mark{display:table;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:.06em .3em .14em;margin-top:.18em;white-space:nowrap}
-.demo{flex-basis:360px;max-width:470px;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:36px 34px 30px;box-shadow:0 30px 35px rgba(15,14,13,.06)}
-.demo h2{color:var(--paper);font-size:clamp(28px,2.7vw,34px);line-height:1.1;letter-spacing:0;margin-bottom:18px}
+
+/* Demo form: opens over the page from any "Book my demo" button */
+.demo{width:calc(100% - 32px);max-width:470px;border:0;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:36px 34px 30px;box-shadow:0 30px 60px rgba(15,14,13,.3)}
+.demo::backdrop{background:rgba(15,14,13,.55)}
+.demo[open]{animation:rise .25s ease}
+html:has(.demo[open]){overflow:hidden}
+html:not(.js) .demo{display:block;position:static;margin:0 auto 48px}
+html:not(.js) .demo-close{display:none}
+.demo-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:var(--muted-dark);font:400 26px/1 var(--sans);cursor:pointer}
+.demo-close:hover{color:var(--paper)}
+.demo h2{color:var(--paper);font-size:clamp(28px,2.7vw,34px);line-height:1.1;letter-spacing:0;margin-bottom:18px;padding-right:20px}
 .fields{display:flex;flex-direction:column;gap:14px}
 .field{display:flex;flex-direction:column;gap:5px;font-size:11.5px;line-height:1.5;color:var(--muted-dark)}
 .field input{height:42px;width:100%;background:transparent;border:1px solid var(--line-dark);border-radius:1px;color:var(--paper);padding:0 10px;font:400 13px var(--sans)}
 .field input::placeholder{color:#8a8783}
+@media (max-width:767px){.field input{font-size:16px}}
 .demo-note{font-size:11px;color:var(--muted-dark);text-align:center;margin-top:-4px}
 
 /* Proof bar */
