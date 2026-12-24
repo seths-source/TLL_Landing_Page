@@ -101,7 +101,8 @@ h1{font-size:clamp(32px,3.6vw,46px);line-height:1.07}
 .how li{counter-increment:step;position:relative;padding:18px 0 20px 40px;border-top:1px solid var(--line)}
 .how li::before{content:counter(step);position:absolute;left:0;top:14px;font-family:var(--serif);font-size:24px;line-height:1.15}
 .how p{margin-top:6px}
-.mark{display:table;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:.06em .3em .14em;margin-bottom:.18em;white-space:nowrap}
+/* Tobias only comes in regular, so the stroke makes the bold */
+h1 strong{font-weight:400;-webkit-text-stroke:.035em currentColor}
 
 /* Demo form, in the closing section */
 .demo{flex:1 1 300px;max-width:470px;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:36px 34px 30px;box-shadow:0 30px 35px rgba(15,14,13,.06)}
