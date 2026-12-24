@@ -95,7 +95,6 @@ h1{font-size:clamp(32px,3.6vw,46px);line-height:1.07}
 .hero{background-image:url('../assets/img/skyline.svg'),linear-gradient(#e9e8e5,#d5d2cb);background-size:max(1440px,100%) auto,100% 100%}
 .hero-in{padding-top:56px;padding-bottom:56px;align-items:flex-start}
 .hero-copy{flex-basis:500px;display:flex;flex-direction:column;gap:24px}
-.hero .lead{font-size:18px}
 .hero .phone{width:100%;max-width:420px}
 .mark{display:table;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:.06em .3em .14em;margin-top:.18em;white-space:nowrap}
 .demo{flex-basis:360px;max-width:470px;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:36px 34px 30px;box-shadow:0 30px 35px rgba(15,14,13,.06)}
