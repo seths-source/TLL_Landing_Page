@@ -67,6 +67,10 @@ h1{font-size:clamp(32px,3.6vw,46px);line-height:1.07}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
 /* Header: slides in once the visitor scrolls */
+/* WithCoverage bar at the very top; .site-header slides in later, on scroll */
+.brand-bar{background:var(--ink)}
+.brand-bar-in{max-width:calc(1080px + 2*var(--gutter));margin:0 auto;padding:20px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand-bar img{width:auto;height:19px}
 .site-header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);transition:transform .3s cubic-bezier(.4,0,.2,1),visibility .3s}
 .js .site-header{position:fixed;left:0;right:0;transform:translateY(-100%);visibility:hidden}
 .js .site-header.shown{transform:none;visibility:visible}
