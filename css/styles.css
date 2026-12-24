@@ -40,7 +40,7 @@ h1{font-size:clamp(32px,3.6vw,46px);line-height:1.07}
 /* Layout */
 .wrap{max-width:calc(1080px + 2*var(--gutter));margin:0 auto;padding:var(--section) var(--gutter)}
 .wrap>.h2+.lead{margin-top:16px}
-.wrap>.h2+.row,.wrap>.h2+details,.wrap>.lead+*{margin-top:40px}
+.wrap>.h2+.row,.wrap>.h2+.grid,.wrap>.h2+details,.wrap>.lead+*{margin-top:40px}
 .row{display:flex;flex-wrap:wrap;gap:48px}
 .col{flex:1 1 300px;min-width:0}
 .copy{flex-basis:400px;display:flex;flex-direction:column;gap:20px}
