@@ -4,10 +4,11 @@
 const $ = (id) => document.getElementById(id);
 
 /* ---------- Header ---------- */
-// Hidden at the top of the page, slides in after a little scrolling.
+// Slides in once the demo form has scrolled out of view, as on withcoverage.com/caprate.
 const header = document.querySelector('.site-header');
-const showHeader = () => header.classList.toggle('shown', scrollY > 120);
+const showHeader = () => header.classList.toggle('shown', $('demo').getBoundingClientRect().bottom < 0);
 addEventListener('scroll', showHeader, { passive: true });
+addEventListener('resize', showHeader);
 showHeader();
 
 /* ---------- Demo form ---------- */
