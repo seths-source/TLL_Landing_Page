@@ -158,6 +158,9 @@ a.card:hover{border-color:var(--muted-dark)}
 /* Residents */
 .phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:20px}
 .wrap>.btn-outline+.phones{margin-top:32px}
+/* Every phone in the row is as tall as the tallest one */
+.phones>*{display:flex;flex-direction:column}
+.phones .phone{flex:1}
 .wrap>.lead+.btn-outline{margin-top:24px}
 .addons{margin-top:64px}
 .addons .h2-sm{margin-top:6px}
@@ -267,7 +270,6 @@ a.card:hover{border-color:var(--muted-dark)}
 @keyframes spin{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:no-preference){
   .msgs.live{flex:none;height:400px}
-  .hero .msgs.live{height:320px}
   .ai-msgs.live{height:430px}
 }
 
