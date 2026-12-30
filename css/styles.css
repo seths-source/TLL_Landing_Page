@@ -161,17 +161,32 @@ h1 strong path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:rou
 
 /* Verification */
 .verify-row{align-items:center}
-.coverage{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:16px;font-size:14.5px}
-.coverage-head,.coverage-row{display:flex;justify-content:space-between;gap:12px}
-.coverage-head{color:var(--muted)}
-.coverage .num{font-size:clamp(36px,4.4vw,52px)}
-.coverage .body-sm{margin-top:6px}
+.dash{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:14.5px;box-shadow:0 12px 32px rgba(15,14,13,.08)}
+.dash-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:var(--ink);color:var(--paper)}
+.dash-bar .lockup{color:inherit}
+.dash-pick{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line-dark);border-radius:2px;font-size:12.25px;line-height:1.2}
+.dash-body{padding:24px;display:flex;flex-direction:column;gap:18px}
+.dash-body>div:first-child .num{font-size:clamp(34px,4vw,46px)}
+.dash-body .body-sm{margin-top:4px}
+.dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.dash-stats div{display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.dash-stats .num{font-size:24px;color:var(--ink)}
+.dash-row{display:grid;grid-template-columns:44px 1fr 1.5fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.3}
+.dash-row:last-child{padding-bottom:0}
+.dash-head{color:var(--muted);font-size:12.25px}
+.dash-flag::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;border:1.5px solid var(--ink)}
 .coverage-bar{display:flex;gap:2px;height:10px}
 .coverage-bar i{flex:72;background:var(--ink);border-radius:1px}
 .coverage-bar i+i{flex:48;background:var(--muted-dark)}
-.coverage-row{border-top:1px solid var(--line);padding-top:14px}
 .key{display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:1px;background:var(--muted-dark)}
 .key-own{background:var(--ink)}
+.start{margin-top:64px}
+.steps{list-style:none;counter-reset:step;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 24px}
+.steps li{counter-increment:step;border-top:1px solid var(--ink);padding-top:16px}
+.steps li::before{content:counter(step);display:block;margin-bottom:14px;font-family:var(--serif);font-size:28px;line-height:1}
+.steps h4{margin:0}
+.steps p{margin-top:6px}
+.steps-note{margin-top:28px}
 .sample-note{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
 
 /* Residents */

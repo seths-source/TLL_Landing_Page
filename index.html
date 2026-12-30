@@ -46,8 +46,8 @@
     <div class="col how">
       <h2 class="h2-sm">How it works</h2>
       <ol>
-        <li><h3 class="h3">Your lease requires coverage</h3><p class="body-sm">We give you the lease language and handle setup and resident notices.</p></li>
-        <li><h3 class="h3">Every unit gets covered</h3><p class="body-sm">Residents show their own policy, or they’re enrolled for a monthly fee you set, like $15, billed with rent.</p></li>
+        <li><h3 class="h3">Your lease requires coverage</h3><p class="body-sm">We give you the wording to add to new leases and renewals.</p></li>
+        <li><h3 class="h3">Every unit gets covered</h3><p class="body-sm">Residents are enrolled by default for a monthly fee you set, like $15, billed with rent. They opt out by showing their own policy.</p></li>
         <li><h3 class="h3">You’re protected and paid</h3><p class="body-sm">Covered resident damage is paid up to $100K with no deductible, and you earn on each enrolled unit.</p></li>
       </ol>
     </div>
@@ -119,7 +119,7 @@
 <section id="pms">
   <div class="wrap">
     <h2 class="h2">PMS integrations from day one.</h2>
-    <p class="lead">Connect your property management system once. New leases and move-ins sync automatically, and your fee posts alongside rent.</p>
+    <p class="lead">Connect your property management system once, and new leases and move-ins sync automatically.</p>
     <div class="grid grid-tiles">
       <div class="pms-tile">AppFolio</div>
       <div class="pms-tile">Yardi</div>
@@ -128,28 +128,48 @@
       <div class="pms-tile">Rentec Direct</div>
       <div class="pms-tile pms-more">More coming</div>
     </div>
+    <div class="start">
+      <h3 class="h2-sm">What happens after you say&nbsp;yes.</h3>
+      <ol class="steps">
+        <li><h4 class="h3">Sign the agreement</h4><p class="body-sm">We walk you through the program and you set your monthly fee.</p></li>
+        <li><h4 class="h3">Connect your PMS</h4><p class="body-sm">We handle the integration. It usually takes about a day.</p></li>
+        <li><h4 class="h3">Update your lease</h4><p class="body-sm">We give you the language. You add it to new leases now and to current leases as they renew.</p></li>
+        <li><h4 class="h3">Residents are enrolled</h4><p class="body-sm">Coverage starts with the new lease or renewal, and your fee posts to the rent ledger unless they opt out.</p></li>
+      </ol>
+      <p class="body-sm steps-note">With 12-month leases, every lease has the new language within a year.</p>
+    </div>
   </div>
 </section>
 
 <section class="tint" id="verification">
   <div class="wrap">
     <h2 class="h2">Save time on compliance.</h2>
-    <p class="lead">CAP checks every resident’s policy for you and acts when something changes.</p>
+    <p class="lead">CAP checks every resident’s policy, acts when something changes and shows you every unit on one dashboard.</p>
     <div class="row verify-row">
       <div class="col copy">
         <div class="cell"><h3>Straight from the insurer</h3><p>We pull each resident’s policy directly, so your team has no certificates to collect or read.</p></div>
         <div class="cell"><h3>Checked every day</h3><p>We recheck verified policies daily, so one that’s canceled mid-lease doesn’t go unnoticed until renewal.</p></div>
         <div class="cell"><h3>Lapses get handled</h3><p>We remind residents before a policy expires. If they don’t replace it, the unit is enrolled under the lease.</p></div>
-        <div class="cell"><h3>One view of every unit</h3><p>See who has their own policy, who is enrolled and whose policy ends soon.</p></div>
       </div>
-      <div class="col">
-        <div class="coverage" role="img" aria-label="Sample: Maple Court has 120 units and all are covered. 72 residents have their own verified policy and 48 are enrolled in tenant liability. Four policies end this month.">
-          <div class="coverage-head"><span>Maple Court</span><span>120 units</span></div>
-          <div><div class="num">120 of 120</div><p class="body-sm">units covered today</p></div>
-          <div class="coverage-bar"><i></i><i></i></div>
-          <div class="coverage-row"><span><i class="key key-own"></i>Own policy, verified</span><span>72</span></div>
-          <div class="coverage-row"><span><i class="key"></i>Enrolled in tenant liability</span><span>48</span></div>
-          <div class="coverage-row"><span>Policies ending this month</span><span>4</span></div>
+      <div class="col wide">
+        <div class="dash" role="img" aria-label="Sample CAP dashboard for Maple Court: 120 of 120 units are covered. 72 residents have their own policy, 48 are enrolled and 4 policies end this month. A unit list shows the status of each unit.">
+          <div class="dash-bar"><span class="lockup"><b>CAP</b> Dashboard</span><span class="dash-pick">Maple Court <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"></path></svg></span></div>
+          <div class="dash-body">
+            <div><div class="num">120 of 120</div><p class="body-sm">units covered today</p></div>
+            <div class="coverage-bar"><i></i><i></i></div>
+            <div class="dash-stats">
+              <div><span class="num">72</span><span><i class="key key-own"></i>Own policy</span></div>
+              <div><span class="num">48</span><span><i class="key"></i>Enrolled</span></div>
+              <div><span class="num">4</span><span>Ending this month</span></div>
+            </div>
+            <div class="dash-table">
+              <div class="dash-row dash-head"><span>Unit</span><span>Coverage</span><span>Status</span></div>
+              <div class="dash-row"><span>2A</span><span>Own policy</span><span>Verified today</span></div>
+              <div class="dash-row"><span>3F</span><span>Enrolled</span><span>Since Dec 5</span></div>
+              <div class="dash-row"><span>5C</span><span>Own policy</span><span>Verified today</span></div>
+              <div class="dash-row"><span>6D</span><span>Own policy</span><span class="dash-flag">Ends Dec 31, reminded</span></div>
+            </div>
+          </div>
         </div>
         <p class="sample-note">Sample data for illustration.</p>
       </div>
