@@ -7,8 +7,15 @@ const $ = (id) => document.getElementById(id);
 // Shown between the hero button and the demo form, so it never covers the form.
 const header = document.querySelector('.site-header');
 const heroButton = document.querySelector('.hero-btn');
-const showHeader = () => header.classList.toggle('shown',
-  heroButton.getBoundingClientRect().bottom < 0 && $('demo').getBoundingClientRect().top > innerHeight * 0.75);
+const navLinks = [...document.querySelectorAll('.site-nav a')];
+const sections = [...document.querySelectorAll('section')];
+const showHeader = () => {
+  header.classList.toggle('shown',
+    heroButton.getBoundingClientRect().bottom < 0 && $('demo').getBoundingClientRect().top > innerHeight * 0.75);
+  // Underline the link for the section being read; sections without a link underline nothing.
+  const current = sections.filter((s) => s.getBoundingClientRect().top <= innerHeight * 0.4).pop();
+  navLinks.forEach((a) => a.setAttribute('aria-current', !!current && a.hash === '#' + current.id));
+};
 addEventListener('scroll', showHeader, { passive: true });
 addEventListener('resize', showHeader);
 showHeader();
