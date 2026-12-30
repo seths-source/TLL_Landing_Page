@@ -29,23 +29,52 @@ $('demo-form').addEventListener('submit', (e) => {
 });
 
 /* ---------- Revenue calculator ---------- */
-const money = (n) => n >= 1e6
-  ? '$' + (n / 1e6).toFixed(1) + 'M'
-  : '$' + Math.round(n / 1000).toLocaleString('en-US') + 'K';
+const commas = (n) => n.toLocaleString('en-US');
+function money(n) {
+  if (n >= 999500) return '$' + (n / 1e6).toFixed(1) + 'M';
+  if (n >= 1000) return '$' + Math.round(n / 1000) + 'K';
+  return '$' + Math.round(n);
+}
+
+// Units can be typed or set with the slider. Typed numbers may go past the slider's ends.
+const MAX_UNITS = 1000000;
+const unitsTyped = $('units-typed');
+let units = Number($('calc-units').value);
 
 function calculate() {
-  const [units, rate, net, cap] = ['units', 'rate', 'net', 'cap'].map((k) => Number($('calc-' + k).value));
+  const [rate, net, cap] = ['rate', 'net', 'cap'].map((k) => Number($('calc-' + k).value));
   const enrolled = Math.round(units * rate / 100);
   const annual = enrolled * net * 12;
-  $('out-units').textContent = units.toLocaleString('en-US');
   $('out-rate').textContent = rate + '%';
   $('out-net').textContent = '$' + net.toFixed(2);
   $('out-cap').textContent = cap + '%';
   $('out-annual').textContent = money(annual);
   $('out-value').textContent = '~' + money(annual / (cap / 100));
-  $('out-enrolled').textContent = enrolled.toLocaleString('en-US');
+  $('out-enrolled').textContent = commas(enrolled);
 }
-['units', 'rate', 'net', 'cap'].forEach((k) => $('calc-' + k).addEventListener('input', calculate));
+['rate', 'net', 'cap'].forEach((k) => $('calc-' + k).addEventListener('input', calculate));
+
+$('calc-units').addEventListener('input', (e) => {
+  units = Number(e.target.value);
+  unitsTyped.value = commas(units);
+  calculate();
+});
+unitsTyped.addEventListener('focus', () => unitsTyped.select());
+unitsTyped.addEventListener('input', () => {
+  // Add commas while typing and keep the cursor after the same digit.
+  const digitsAfter = unitsTyped.value.slice(unitsTyped.selectionStart).replace(/\D/g, '').length;
+  const typed = Math.min(MAX_UNITS, Number(unitsTyped.value.replace(/\D/g, '')));
+  unitsTyped.value = typed ? commas(typed) : '';
+  let cursor = unitsTyped.value.length;
+  for (let left = digitsAfter; left > 0 && cursor > 0; cursor--) if (/\d/.test(unitsTyped.value[cursor - 1])) left--;
+  unitsTyped.setSelectionRange(cursor, cursor);
+  if (!typed) return; // empty: keep the last result until there is a number
+  units = typed;
+  $('calc-units').value = units;
+  calculate();
+});
+unitsTyped.addEventListener('blur', () => { unitsTyped.value = commas(units); });
+unitsTyped.addEventListener('keydown', (e) => { if (e.key === 'Enter') unitsTyped.blur(); });
 calculate();
 
 /* ---------- Looping demos ---------- */

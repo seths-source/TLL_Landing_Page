@@ -75,10 +75,10 @@
 <section class="dark" id="revenue">
   <div class="wrap">
     <h2 class="h2">Meaningful revenue from every enrolled unit.</h2>
-    <p class="lead">You pay nothing. Move the sliders to see what your portfolio could earn, where state law permits.</p>
+    <p class="lead">You pay nothing. Type your unit count or move the sliders to see what your portfolio could earn, where state law permits.</p>
     <div class="row">
       <div class="col sliders">
-        <label class="calc"><span><span>Units in your portfolio</span><strong id="out-units">3,000</strong></span><input type="range" min="100" max="20000" step="100" value="3000" id="calc-units"></label>
+        <div class="calc"><span><label for="units-typed">Units in your portfolio</label><input class="calc-typed" type="text" inputmode="numeric" autocomplete="off" value="3,000" id="units-typed"></span><input type="range" min="100" max="20000" step="100" value="3000" id="calc-units" aria-label="Units in your portfolio, slider"></div>
         <label class="calc"><span><span>Units enrolled in TLL</span><strong id="out-rate">40%</strong></span><input type="range" min="10" max="90" step="5" value="40" id="calc-rate"></label>
         <label class="calc"><span><span>Your net per enrolled unit each month</span><strong id="out-net">$8.00</strong></span><input type="range" min="1" max="12" step="0.5" value="8" id="calc-net"></label>
         <label class="calc"><span><span>Cap rate</span><strong id="out-cap">6%</strong></span><input type="range" min="4" max="9" step="0.25" value="6" id="calc-cap"></label>

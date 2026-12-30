@@ -140,7 +140,9 @@ h1 strong path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:rou
 .calc{display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--lead-dark)}
 .calc>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .calc strong{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;color:var(--paper)}
-.calc input{width:100%;height:32px;margin:0;accent-color:var(--paper);cursor:pointer}
+.calc-typed{width:5.6em;padding:4px 10px;border:1px solid #78746f;border-radius:2px;background:transparent;font-family:var(--serif);font-size:26px;line-height:1.15;color:var(--paper);text-align:right;transition:border-color .15s}
+.calc-typed:hover,.calc-typed:focus{border-color:var(--paper)}
+.calc input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--paper);cursor:pointer}
 .results{flex-basis:360px;display:flex;flex-direction:column;gap:28px;border:1px solid var(--line-dark);border-radius:var(--radius);padding:36px}
 .stat-label{margin-top:8px;font-size:14.5px;color:var(--lead-dark)}
 .wrap>.row+.fineprint{margin-top:36px}
