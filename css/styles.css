@@ -48,11 +48,9 @@ h1{font-size:clamp(32px,3.6vw,46px);line-height:1.16}
 .middle{align-items:center}
 .wide{flex-basis:480px}
 .grid{display:grid;gap:16px}
-.grid-4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 #problem .grid{gap:32px}
 .grid-tiles{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.mt{margin-top:40px;gap:32px}
 .dark{background:var(--ink);color:var(--paper)}
 .dark .h2{color:var(--paper)}
 .dark .lead{color:var(--lead-dark)}
@@ -128,8 +126,6 @@ h1 strong path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:rou
 
 /* Cards */
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 26px;display:flex;flex-direction:column;gap:10px;color:var(--ink);text-decoration:none}
-a.card{transition:border-color .15s}
-a.card:hover{border-color:var(--muted-dark)}
 .cell{border-top:1px solid #d4d2ce;padding-top:18px;display:flex;flex-direction:column;gap:8px}
 .pms-tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);min-height:72px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:16px}
 .pms-more{background:transparent;border:1px dashed #a3a09c;color:var(--muted)}
