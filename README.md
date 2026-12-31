@@ -1,4 +1,4 @@
-# CAP by WithCoverage landing page
+# Resident Compliance by WithCoverage landing page
 
 A static page: no build step and no dependencies.
 

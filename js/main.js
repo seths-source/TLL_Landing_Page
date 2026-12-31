@@ -1,4 +1,4 @@
-// CAP landing page: demo form, revenue calculator and the looping demos.
+// Resident Compliance landing page: demo form, revenue calculator and the looping demos.
 // The page is readable without this file; it only adds behaviour.
 
 const $ = (id) => document.getElementById(id);
@@ -172,7 +172,7 @@ function drawSheet(t, still) {
 }
 
 /* ---------- Dashboard demo ---------- */
-// Overnight, one policy ends without a replacement and CAP enrolls the unit.
+// Overnight, one policy ends without a replacement and the unit is enrolled.
 const dash = $('dash');
 const cells = Object.fromEntries([...dash.querySelectorAll('[data-d]')].map((el) => [el.dataset.d, el]));
 const DASH_START = {
@@ -232,7 +232,7 @@ function draw(demo) {
     if (item.check) {
       const checking = t < item.at + 1.2;
       item.el.classList.toggle('checking', checking);
-      setText(item.el, checking ? 'Checking CAP compliance…' : item.text);
+      setText(item.el, checking ? 'Checking compliance…' : item.text);
     }
     if (item.receipt) item.receipt.hidden = still || item !== lastSent;
   }
