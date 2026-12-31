@@ -149,24 +149,25 @@
         <div class="cell"><h3>Straight from the insurer</h3><p>We pull each resident’s policy directly and check the name, limit and dates against your requirements. Your team has no certificates to collect or read.</p></div>
         <div class="cell"><h3>Checked every day</h3><p>We recheck verified policies daily, so one that’s canceled mid-lease doesn’t go unnoticed until renewal.</p></div>
         <div class="cell"><h3>Lapses get handled</h3><p>We remind residents before a policy expires. If they don’t replace it, the unit is enrolled under the lease.</p></div>
+        <button class="btn btn-sm btn-outline" type="button" data-toggle-animation>Pause animation</button>
       </div>
       <div class="col wide">
-        <div class="dash" role="img" aria-label="Sample CAP dashboard for Maple Court: 120 of 120 units are covered. 72 residents have their own policy, 48 are enrolled and 4 policies end this month. A unit list shows the status of each unit.">
+        <div class="dash" id="dash" role="img" aria-label="Sample CAP dashboard for Maple Court: 120 of 120 units are covered. 72 residents have their own policy, 48 are enrolled and 4 policies end in the next 30 days. When the policy on unit 6D ends without a replacement, CAP enrolls the unit and all 120 stay covered.">
           <div class="dash-bar"><span class="lockup"><b>CAP</b> Dashboard</span><span class="dash-pick">Maple Court <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"></path></svg></span></div>
           <div class="dash-body">
-            <div><div class="num">120 of 120</div><p class="body-sm">units covered today</p></div>
-            <div class="coverage-bar"><i></i><i></i></div>
+            <div><div class="num"><span data-d="covered">120</span> of 120</div><p class="body-sm">units covered today, <span data-d="date">Dec 31</span></p></div>
+            <div class="coverage-bar"><i data-d="own-bar"></i><i data-d="enrolled-bar"></i></div>
             <div class="dash-stats">
-              <div><span class="num">72</span><span><i class="key key-own"></i>Own policy</span></div>
-              <div><span class="num">48</span><span><i class="key"></i>Enrolled</span></div>
-              <div><span class="num">4</span><span>Ending this month</span></div>
+              <div><span class="num" data-d="own">72</span><span><i class="key key-own"></i>Own policy</span></div>
+              <div><span class="num" data-d="enrolled">48</span><span><i class="key"></i>Enrolled</span></div>
+              <div><span class="num" data-d="ending">4</span><span>Ending in 30 days</span></div>
             </div>
             <div class="dash-table">
               <div class="dash-row dash-head"><span>Unit</span><span>Coverage</span><span>Status</span></div>
-              <div class="dash-row"><span>2A</span><span>Own policy</span><span>Verified today</span></div>
+              <div class="dash-row"><span>2A</span><span>Own policy</span><span data-d="2A">Verified today</span></div>
               <div class="dash-row"><span>3F</span><span>Enrolled</span><span>Since Dec 5</span></div>
-              <div class="dash-row"><span>5C</span><span>Own policy</span><span>Verified today</span></div>
-              <div class="dash-row"><span>6D</span><span>Own policy</span><span class="dash-flag">Ends Dec 31, reminded</span></div>
+              <div class="dash-row"><span>5C</span><span>Own policy</span><span data-d="5C">Verified today</span></div>
+              <div class="dash-row" data-d="row"><span>6D</span><span data-d="coverage">Own policy</span><span class="dash-flag" data-d="6D">Ends Dec 31, reminded</span></div>
             </div>
           </div>
         </div>

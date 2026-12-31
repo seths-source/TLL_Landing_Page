@@ -173,7 +173,17 @@ h1{font-size:clamp(32px,3.6vw,46px);line-height:1.06}
 .dash-head{color:var(--muted);font-size:12.25px}
 .dash-flag::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;border:1.5px solid var(--ink)}
 .coverage-bar{display:flex;gap:2px;height:10px}
-.coverage-bar i{flex:72;background:var(--ink);border-radius:1px}
+/* Dashboard animation: the unit being handled is tinted, and changed values fade in */
+.dash-body{transition:opacity .4s}
+.dash-body.ending{opacity:0}
+.dash-row[data-d=row]{position:relative;z-index:0}
+.dash-row[data-d=row]::before{content:'';position:absolute;z-index:-1;inset:0 -24px -24px;background:var(--paper);opacity:0;transition:opacity .4s}
+.dash-row.active::before{opacity:1}
+/* On phones the reminder wraps; hold two lines so the card keeps its height */
+@media (max-width:480px){.dash-row[data-d=row]{min-height:calc(2.6em + 12px)}}
+.dash [data-d].changed{animation:rise .35s ease}
+.dash .num [data-d]{display:inline-block}
+.coverage-bar i{transition:flex-grow .6s cubic-bezier(.4,0,.2,1);flex:72;background:var(--ink);border-radius:1px}
 .coverage-bar i+i{flex:48;background:var(--muted-dark)}
 .key{display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:1px;background:var(--muted-dark)}
 .key-own{background:var(--ink)}

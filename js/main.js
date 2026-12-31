@@ -12,7 +12,7 @@ const sections = [...document.querySelectorAll('section')];
 const showHeader = () => {
   header.classList.toggle('shown',
     heroButton.getBoundingClientRect().bottom < 0 && $('demo').getBoundingClientRect().top > innerHeight * 0.75);
-  // Underline the link for the section being read; sections without a link underline nothing.
+  // Darken the link for the section being read; sections without a link darken nothing.
   const current = sections.filter((s) => s.getBoundingClientRect().top <= innerHeight * 0.4).pop();
   navLinks.forEach((a) => a.setAttribute('aria-current', !!current && a.hash === '#' + current.id));
 };
@@ -171,7 +171,47 @@ function drawSheet(t, still) {
   field('button', t >= 13.6 ? 'Pulling your policy…' : 'Log in and verify');
 }
 
+/* ---------- Dashboard demo ---------- */
+// Overnight, one policy ends without a replacement and CAP enrolls the unit.
+const dash = $('dash');
+const cells = Object.fromEntries([...dash.querySelectorAll('[data-d]')].map((el) => [el.dataset.d, el]));
+const DASH_START = {
+  date: 'Dec 31', covered: 120, own: 72, enrolled: 48, ending: 4,
+  '2A': 'Verified today', '5C': 'Verified today', '6D': 'Ends Dec 31, reminded', coverage: 'Own policy',
+};
+const DASH_STEPS = [ // [tick, what changes]
+  [3.5, { date: 'Jan 1', '2A': 'Checking…', '5C': 'Checking…', '6D': 'Checking…' }],
+  [5.5, { '2A': 'Verified today' }],
+  [6.2, { '5C': 'Verified today' }],
+  [7, { '6D': 'Policy ended', covered: 119, own: 71, ending: 3 }],
+  [10, { '6D': 'Enrolling…' }],
+  [12, { '6D': 'Since Jan 1', coverage: 'Enrolled', covered: 120, enrolled: 49 }],
+];
+
+function drawDash(demo) {
+  const t = reducedMotion.matches ? 0 : demo.tick;
+  const state = Object.assign({}, DASH_START, ...DASH_STEPS.filter(([at]) => t >= at).map(([, s]) => s));
+  for (const [key, value] of Object.entries(state)) {
+    const cell = cells[key];
+    if (cell.textContent === String(value)) continue;
+    cell.textContent = value;
+    cell.classList.toggle('checking', /…$/.test(value));
+    cell.classList.remove('changed');
+    if (t >= DASH_STEPS[0][0]) {
+      void cell.offsetWidth; // restart the fade
+      cell.classList.add('changed');
+    }
+  }
+  cells['6D'].classList.toggle('dash-flag', t < 3.5 || (t >= 7 && t < 10));
+  cells.row.classList.toggle('active', t >= 7 && t < 16);
+  cells['own-bar'].style.flexGrow = state.own;
+  cells['enrolled-bar'].style.flexGrow = state.enrolled;
+  dash.querySelector('.dash-body').classList.toggle('ending', t > demo.cycle - 0.7);
+}
+demos.push({ el: dash, tick: 0, cycle: 20, visible: false, play: drawDash });
+
 function draw(demo) {
+  if (demo.play) return demo.play(demo);
   const still = reducedMotion.matches; // show everything, no motion
   const t = still ? Infinity : demo.tick - demo.lead;
   let typed = '';
