@@ -20,8 +20,9 @@ body{margin:0}
 .page *{box-sizing:border-box}
 h1,h2,h3,p{margin:0}
 h1,.h2,.h2-sm,.demo h2{font-family:var(--serif);font-weight:400;color:var(--heading);letter-spacing:-.01em}
-h1{font-size:clamp(32px,3.6vw,46px);line-height:1.16}
-.h2{font-size:clamp(30px,3.4vw,40px);line-height:1.1}
+h1{font-size:clamp(32px,3.6vw,46px);line-height:1.06}
+.h2{font-size:clamp(30px,3.44vw,44px);line-height:1.1}
+.tint .h2,.dark .h2,.closing .h2{font-size:clamp(30px,3.13vw,40px)}
 .h2-sm{font-size:clamp(26px,2.6vw,30px);line-height:1.15}
 .h3,.cell h3,.card h3{font-size:16px;line-height:1.25;font-weight:400;color:var(--ink)}
 .lead{font-size:17px;line-height:1.5;color:var(--muted);max-width:640px}
@@ -75,9 +76,9 @@ h1{font-size:clamp(32px,3.6vw,46px);line-height:1.16}
 .js .site-header.shown{transform:none;visibility:visible}
 .site-header-in{max-width:calc(1080px + 2*var(--gutter));margin:0 auto;padding:20px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:12px}
 .site-nav{display:flex;gap:32px}
-.site-nav a{padding:8px 0;font-size:14px;line-height:1.2;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
+.site-nav a{padding:8px 0;font-size:14px;line-height:1.2;color:var(--muted);text-decoration:none;transition:color .15s}
 .site-nav a:hover{color:var(--ink)}
-.site-nav a[aria-current=true]{color:var(--ink);border-color:var(--ink)}
+.site-nav a[aria-current=true]{color:var(--ink)}
 .lockup{font-size:12.25px;line-height:1.2;color:var(--ink);white-space:nowrap}
 /* The stroke gives CAP the weight of the CapRate wordmark; Tobias only comes in regular. */
 .lockup b{font-family:var(--serif);font-weight:400;font-size:1.37em;letter-spacing:.02em;-webkit-text-stroke:.035em currentColor;margin-right:.2em}
@@ -98,20 +99,15 @@ h1{font-size:clamp(32px,3.6vw,46px);line-height:1.16}
 .hero-in{padding-top:56px;padding-bottom:56px;align-items:center}
 .hero-copy{flex-basis:500px;display:flex;flex-direction:column;gap:24px}
 .hero-btn{align-self:flex-start}
-.hero .lead{max-width:540px;color:#57534f}
-.how{flex-basis:360px;max-width:470px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 30px 10px}
-.how ol{list-style:none;counter-reset:step;margin:16px 0 0;padding:0}
-.how li{counter-increment:step;position:relative;padding:18px 0 20px 40px;border-top:1px solid var(--line)}
-.how li::before{content:counter(step);position:absolute;left:0;top:14px;font-family:var(--serif);font-size:24px;line-height:1.15}
+.hero .lead{max-width:540px;font-size:clamp(16px,1.41vw,18px);color:#57534f}
+.how{flex-basis:360px;max-width:470px;background:var(--ink);border-radius:var(--radius);padding:36px 34px 14px;box-shadow:0 30px 35px rgba(15,14,13,.06)}
+.how .h2-sm{color:var(--paper);font-size:clamp(28px,2.7vw,34px);line-height:1.1;letter-spacing:0}
+.how .h3{color:var(--paper)}
+.how .body-sm{color:var(--lead-dark)}
+.how ol{list-style:none;counter-reset:step;margin:22px 0 0;padding:0}
+.how li{counter-increment:step;position:relative;padding:20px 0 20px 34px;border-top:1px solid #2e2d2b}
+.how li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:21px;font-size:12.25px;line-height:17.5px;color:var(--lead-dark)}
 .how p{margin-top:6px}
-h1 strong{position:relative;display:inline-block;font-weight:400}
-/* The line under "Get paid" draws itself in once, on load */
-h1 strong svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.16em;overflow:visible}
-h1 strong path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
-@media (prefers-reduced-motion:no-preference){
-  h1 strong path{stroke-dasharray:1;animation:draw .8s cubic-bezier(.6,0,.2,1) .5s backwards}
-}
-@keyframes draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}}
 
 /* Demo form, in the closing section */
 .demo{flex:1 1 300px;max-width:470px;background:var(--ink);color:var(--paper);border-radius:var(--radius);padding:36px 34px 30px;box-shadow:0 30px 35px rgba(15,14,13,.06)}
@@ -129,11 +125,10 @@ h1 strong path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:rou
 .proof-raise{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
 
 /* Cards */
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 26px;display:flex;flex-direction:column;gap:10px;color:var(--ink);text-decoration:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:3px;padding:22px 20px 26px;display:flex;flex-direction:column;gap:10px;color:var(--ink);text-decoration:none}
 .cell{border-top:1px solid #d4d2ce;padding-top:18px;display:flex;flex-direction:column;gap:8px}
 .pms-tile{background:#fff;border:1px solid var(--line);border-radius:var(--radius);min-height:72px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:16px}
 .pms-more{background:transparent;border:1px dashed #a3a09c;color:var(--muted)}
-.icon{flex:none;width:44px;height:44px;border-radius:var(--radius);background:var(--ink);display:flex;align-items:center;justify-content:center}
 
 /* Revenue calculator */
 .sliders{flex-basis:420px;display:flex;flex-direction:column;gap:26px}
@@ -184,8 +179,8 @@ h1 strong path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:rou
 .key-own{background:var(--ink)}
 .start{margin-top:64px}
 .steps{list-style:none;counter-reset:step;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 24px}
-.steps li{counter-increment:step;border-top:1px solid var(--ink);padding-top:16px}
-.steps li::before{content:counter(step);display:block;margin-bottom:14px;font-family:var(--serif);font-size:28px;line-height:1}
+.steps li{counter-increment:step;border-top:1px solid #d1d1d6;padding-top:16px}
+.steps li::before{content:counter(step,decimal-leading-zero);display:block;margin-bottom:12px;font-size:12.25px;line-height:17.5px;color:var(--muted)}
 .steps h4{margin:0}
 .steps p{margin-top:6px}
 .steps-note{margin-top:28px}
